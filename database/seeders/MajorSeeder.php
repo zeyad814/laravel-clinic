@@ -1,0 +1,33 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Major;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class MajorSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+    $majors = [
+            'Cardiology',
+            'Dermatology',
+            'Pediatrics',
+            'Orthopedics',
+            'Dentistry',
+            'Ophthalmology',
+        ];
+
+        foreach ($majors as $title) {
+            Major::create([
+                'title' => $title,
+                'image' => "major.jpg",
+            ]);
+        }
+    }
+}
